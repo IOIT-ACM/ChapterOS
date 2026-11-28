@@ -45,7 +45,7 @@ class AcademicYear(models.Model):
         verbose_name_plural = "Academic Years"
         constraints = [
             models.CheckConstraint(
-                check=Q(name__in=[code for code, _ in ACADEMIC_YEAR_CHOICES]),
+                condition=Q(name__in=[code for code, _ in ACADEMIC_YEAR_CHOICES]),
                 name='valid_academic_year_name'
             )
         ]
