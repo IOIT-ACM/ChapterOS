@@ -178,10 +178,13 @@
                 </a>
               {% endif %}
               <div class="border-t border-neutral-800 my-1"></div>
-              <a href="{% url 'users:logout' %}" class="flex items-center space-x-3 px-4 py-3 text-sm text-red-400 hover:bg-red-900/50 hover:text-red-300 transition-all duration-200">
-                <span class="material-symbols-outlined w-5">logout</span>
-                <span>Sign Out</span>
-              </a>
+              <form method="post" action="{% url 'users:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full flex items-center space-x-3 px-4 py-3 text-sm text-red-400 hover:bg-red-900/50 hover:text-red-300 transition-all duration-200">
+                  <span class="material-symbols-outlined w-5">logout</span>
+                  <span>Sign Out</span>
+                </button>
+              </form>
             </div>
           </div>
         {% else %}
@@ -250,10 +253,13 @@
               <span class="font-medium">Admin Panel</span>
             </a>
           {% endif %}
-          <a href="{% url 'users:logout' %}" class="flex items-center space-x-3 text-red-400 hover:text-red-300 hover:bg-red-900/50 p-3 rounded-lg transition-all duration-200">
-            <span class="material-symbols-outlined w-6 text-center">logout</span>
-            <span class="font-medium">Sign Out</span>
-          </a>
+          <form method="post" action="{% url 'users:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="w-full flex items-center space-x-3 text-red-400 hover:text-red-300 hover:bg-red-900/50 p-3 rounded-lg transition-all duration-200">
+              <span class="material-symbols-outlined w-6 text-center">logout</span>
+              <span class="font-medium">Sign Out</span>
+            </button>
+          </form>
         </div>
       {% else %}
         <div class="space-y-3">

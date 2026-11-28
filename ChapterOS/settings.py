@@ -6,11 +6,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
 
-SECRET_KEY = "django-insecure-_nx4cy%3a80ozf+#(rwq=v_o640^y*an=cqrm=#qkjknrf0zv4"
-
 DEBUG = os.getenv('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
+# Read from .env. The key that used to be committed here is public, so it must
+# not be reused. Only a local debug run falls back to a throwaway key.
+SECRET_KEY = os.getenv('SECRET_KEY')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise RuntimeError("Set SECRET_KEY in .env")
+    SECRET_KEY = "django-insecure-local-development-only"
+
 ALLOWED_HOSTS = ['www.os.ioit.acm.org','os.ioit.acm.org', 'localhost', '127.0.0.1']
+
+# Django 4+ checks the Origin header of unsafe requests against these.
+CSRF_TRUSTED_ORIGINS = ['https://os.ioit.acm.org', 'https://www.os.ioit.acm.org']
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -135,8 +144,6 @@ LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 
 USE_I18N = True
-
-USE_L10N = True
 
 USE_TZ = True
 

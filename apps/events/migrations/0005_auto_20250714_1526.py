@@ -37,7 +37,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='academicyear',
-            constraint=models.CheckConstraint(check=models.Q(name__in=['FY', 'SY', 'TY', 'FR']), name='valid_academic_year_name'),
+            constraint=models.CheckConstraint(condition=models.Q(name__in=['FY', 'SY', 'TY', 'FR']), name='valid_academic_year_name'),
         ),
         migrations.AddField(
             model_name='event',
