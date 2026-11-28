@@ -12,7 +12,6 @@ import csv
 import io
 import json
 import random
-import pandas as pd
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
 
@@ -381,6 +380,10 @@ def bulk_upload_events(request):
         if form.is_valid():
             csv_file = request.FILES['csv_file']
             
+            # Imported here, not at module level: pandas loads numpy and its BLAS
+            # thread pool, which every web worker would otherwise carry.
+            import pandas as pd
+
             try:
                 df = pd.read_csv(csv_file, keep_default_na=False, dtype=str)
 
