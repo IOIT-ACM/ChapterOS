@@ -17,7 +17,8 @@ class CustomUserChangeForm(UserChangeForm):
 class UserProfileForm(forms.ModelForm):
     class Meta:
         model = CustomUser
-        fields = ['full_name', 'email', 'mobile_number', 'academic_year', 'branch', 'team']
+        # Email comes from the Clerk account and is kept in step on sign in.
+        fields = ['full_name', 'mobile_number', 'academic_year', 'branch', 'team']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -27,7 +28,6 @@ class UserProfileForm(forms.ModelForm):
         select_input_classes = "block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-neutral-600 appearance-none focus:outline-none focus:ring-0 focus:border-orange-500"
 
         self.fields['full_name'].widget.attrs.update({'class': text_input_classes, 'placeholder': ' '})
-        self.fields['email'].widget.attrs.update({'class': text_input_classes, 'placeholder': ' '})
         self.fields['mobile_number'].widget.attrs.update({'class': text_input_classes, 'placeholder': ' '})
         
         self.fields['academic_year'].widget.attrs.update({'class': select_input_classes})

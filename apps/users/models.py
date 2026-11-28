@@ -37,6 +37,9 @@ class CustomUser(AbstractUser):
     academic_year = models.CharField(max_length=20, choices=ACADEMIC_YEAR_CHOICES, blank=True)
     branch = models.CharField(max_length=50, choices=BRANCH_CHOICES, blank=True)
     team = models.CharField(max_length=50, choices=TEAM_CHOICES, blank=True)
+    # Clerk's stable user id (OIDC `sub`). Set on the first Clerk sign-in, after
+    # which the account is found by this rather than by email.
+    idp_subject = models.CharField(max_length=255, unique=True, null=True, blank=True, editable=False)
 
     def __str__(self):
         return self.username

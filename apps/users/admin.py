@@ -8,11 +8,13 @@ class CustomUserAdmin(UserAdmin):
     add_form = CustomUserCreationForm
     form = CustomUserChangeForm
     model = CustomUser
-    list_display = ('username', 'email', 'full_name', 'team', 'is_staff') 
+    list_display = ('username', 'email', 'full_name', 'team', 'is_staff')
+    readonly_fields = ('idp_subject',)
     
     fieldsets = (
         (None, {'fields': ('username', 'password')}),
         (_('Personal info'), {'fields': ('full_name', 'email', 'mobile_number', 'academic_year', 'branch', 'team')}),
+        (_('IOIT ACM account'), {'fields': ('idp_subject',)}),
         (_('Permissions'), {
             'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions'),
         }),

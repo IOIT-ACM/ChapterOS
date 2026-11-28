@@ -22,16 +22,9 @@
         {{ form.full_name.label }}
       </label>
     </div>
-    <div class="relative z-0 w-full mb-5 group">
-      {% for error in form.email.errors %}
-      <p class="text-red-500 text-xs italic mt-1">{{ error }}</p>
-      {% endfor %} {{ form.email }}
-      <label
-        for="{{ form.email.id_for_label }}"
-        class="peer-focus:font-medium absolute text-sm text-neutral-400 duration-300 transform -translate-y-6 scale-75 top-3 z-50 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-orange-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-      >
-        {{ form.email.label }}
-      </label>
+    <div class="w-full mb-5">
+      <span class="block text-xs text-neutral-400">Email, from your IOIT ACM account</span>
+      <p class="py-2.5 text-sm text-neutral-300 border-b-2 border-neutral-800 break-all">{{ user.email }}</p>
     </div>
   </div>
 
@@ -43,8 +36,9 @@
       for="{{ form.mobile_number.id_for_label }}"
       class="peer-focus:font-medium absolute text-sm text-neutral-400 duration-300 transform -translate-y-6 scale-75 top-3 z-50 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-orange-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
     >
-      Mobile number (e.g., +919876543210)
+      Mobile number
     </label>
+    <p class="mt-1 text-xs text-neutral-500">With the country code, for example +919876543210</p>
   </div>
 
   <div class="grid md:grid-cols-2 md:gap-6">

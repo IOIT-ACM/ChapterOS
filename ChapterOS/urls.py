@@ -2,7 +2,11 @@ from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
 
+from apps.users.views import admin_login_redirect
+
 urlpatterns = [
+    # Django admin signs in through Clerk like the rest of the site.
+    path("admin/login/", admin_login_redirect),
     path("admin/", admin.site.urls),
     path("accounts/", include("apps.users.urls")),
     path("", TemplateView.as_view(template_name="landing.html"), name="landing_page"),
