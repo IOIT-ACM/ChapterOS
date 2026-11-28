@@ -67,7 +67,7 @@ def oidc_callback(request):
     subject = claims.get('sub')
     email = (claims.get('email') or '').strip().lower()
     if not subject or not email or not claims.get('email_verified'):
-        messages.error(request, 'Your IOIT ACM account needs a verified email to sign in.')
+        messages.error(request, 'Your IOIT ACM Platforms account needs a verified email to sign in.')
         return redirect('users:login')
 
     name = (claims.get('name') or ' '.join(

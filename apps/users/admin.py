@@ -14,7 +14,7 @@ class CustomUserAdmin(UserAdmin):
     fieldsets = (
         (None, {'fields': ('username', 'password')}),
         (_('Personal info'), {'fields': ('full_name', 'email', 'mobile_number', 'academic_year', 'branch', 'team')}),
-        (_('IOIT ACM account'), {'fields': ('idp_subject',)}),
+        (_('IOIT ACM Platforms account'), {'fields': ('idp_subject',)}),
         (_('Permissions'), {
             'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions'),
         }),

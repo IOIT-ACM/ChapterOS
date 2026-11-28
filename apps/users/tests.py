@@ -57,7 +57,7 @@ class ClerkSignInTests(TestCase):
     def test_login_page_offers_the_clerk_button(self):
         self.use(FakeClerk())
         page = self.client.get("/accounts/login/?next=/events/")
-        self.assertContains(page, "Sign in with IOIT ACM")
+        self.assertContains(page, "Sign in with IOIT ACM Platforms")
         self.assertContains(page, "/accounts/oidc/login/?choose=1&amp;next=/events/")
 
     def test_choose_asks_clerk_for_its_sign_in_screen_and_keeps_a_local_next(self):
